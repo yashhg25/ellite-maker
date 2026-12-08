@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container register-container">
+
+        <header>
+            <h1>ELLITE <span>MAKER</span></h1>
+            <p>YOUR FITNESS. YOUR JOURNEY.</p>
+        </header>
+
+        <main class="register-main">
+
+            <div class="register-heading">
+                <h2>NEW <span>PASSWORD.</span></h2>
+                <p>Create a new password for your account.</p>
+            </div>
+
+            <form id="resetPasswordForm">
+
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                        minlength="6"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        minlength="6"
+                        required>
+                </div>
+
+                <button type="submit" id="resetButton">
+                    UPDATE PASSWORD
+                </button>
+
+                <p id="resetMessage" role="status"></p>
+
+            </form>
+
+            <a href="login.html" class="back-link">
+                Back to Login
+            </a>
+
+        </main>
+
+        <footer>
+            <p>TRACK • TRAIN • TRANSFORM</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

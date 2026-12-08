@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Workout | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <h2>ELLITE <span>MAKER</span></h2>
+
+        <div class="account-menu">
+            <button type="button" id="accountMenuButton"
+                class="account-menu-button">
+                <span>👤</span>
+            </button>
+
+            <div id="accountDropdown" class="account-dropdown"
+                style="display:none;">
+                <button type="button" id="logoutButton">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- PAGE INTRO -->
+        <section class="dashboard-welcome">
+            <p class="orange-label">TRACK YOUR PERFORMANCE</p>
+            <h1>DAILY WORKOUT</h1>
+            <p>Record your exercises, sets, reps and weights.</p>
+        </section>
+
+        <!-- WORKOUT DATE -->
+        <section class="dashboard-section">
+            <div class="workout-intro-card">
+
+                <p class="orange-label">YOUR SESSION</p>
+
+                <h2>START YOUR WORKOUT</h2>
+
+                <label for="workoutDate">Workout Date</label>
+                <input type="date" id="workoutDate">
+
+                <label for="workoutMuscleGroup">Muscle Group</label>
+              
+<div id="workoutMuscleGroupContainer">
+    <label>Today's Training Plan</label>
+
+    <div id="plannedMuscleGroups" class="planned-muscle-groups">
+        <p>Loading your weekly routine...</p>
+    </div>
+
+    <p id="restDayMessage" class="routine-message"></p>
+
+    <label for="workoutMuscleGroup">Select Muscle Group</label>
+    <select id="workoutMuscleGroup">
+        <option value="">Select Muscle Group</option>
+        <option value="Legs">Legs</option>
+        <option value="Cardio">Cardio</option>
+        <option value="Forearms">Forearms</option>
+        <option value="Chest">Chest</option>
+        <option value="Back">Back</option>
+        <option value="Abs">Abs</option>
+        <option value="Biceps">Biceps</option>
+        <option value="Triceps">Triceps</option>
+        <option value="Shoulder">Shoulder</option>
+    </select>
+</div>
+
+
+            </div>
+        </section>
+
+        <!-- EXERCISE SELECTION -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>SELECT EXERCISES</h2>
+                <p>Choose exercises from your personal library.</p>
+            </div>
+
+            <div id="availableExercises" class="exercise-list">
+                <p>Select a muscle group first.</p>
+            </div>
+
+        </section>
+
+   <div class="workout-save-area">
+
+    <button type="button" id="saveWorkoutButton" class="primary-btn">
+        SAVE WORKOUT
+    </button>
+
+    <p id="workoutMessage" class="routine-message"></p>
+
+</div>
+
+    </main>
+
+    <footer>
+        <p>ELLITE MAKER © 2026 | YOUR FITNESS. YOUR JOURNEY.</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

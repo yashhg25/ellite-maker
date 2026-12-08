@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Library | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <h2>ELLITE <span>MAKER</span></h2>
+
+        <div class="account-menu">
+            <button type="button" id="accountMenuButton"
+                class="account-menu-button">
+                <span>👤</span>
+            </button>
+
+            <div id="accountDropdown" class="account-dropdown"
+                style="display:none;">
+                <button type="button" id="logoutButton">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- PAGE INTRO -->
+        <section class="dashboard-welcome">
+            <p class="orange-label">BUILD YOUR WORKOUT</p>
+            <h1>EXERCISE LIBRARY</h1>
+            <p>Manage your exercises and create your personal exercise collection.</p>
+        </section>
+
+        <!-- EXERCISE CATEGORY -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>MUSCLE GROUP</h2>
+                <p>Select a category to manage its exercises.</p>
+            </div>
+
+            <select id="exerciseMuscleGroup" class="exercise-category-select">
+                <option value="Legs">Legs</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Forearms">Forearms</option>
+                <option value="Chest">Chest</option>
+                <option value="Back">Back</option>
+                <option value="Abs">Abs</option>
+                <option value="Biceps">Biceps</option>
+                <option value="Triceps">Triceps</option>
+                <option value="Shoulder">Shoulder</option>
+            </select>
+
+        </section>
+
+        <!-- EXERCISE LIST -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2 id="exerciseListTitle">LEGS EXERCISES</h2>
+                <p>Edit, delete or add exercises to your library.</p>
+            </div>
+
+            <div id="exerciseList" class="exercise-list">
+                <p>Loading exercises...</p>
+            </div>
+
+            <p id="exerciseMessage" class="routine-message"></p>
+
+        </section>
+
+        <!-- ADD EXERCISE -->
+        <section class="dashboard-section">
+
+            <div class="workout-intro-card">
+
+                <div class="workout-icon">➕</div>
+
+                <p class="orange-label">EXPAND YOUR LIBRARY</p>
+
+                <h2>ADD NEW EXERCISE</h2>
+
+                <p>Add your own exercise to the selected muscle group.</p>
+
+                <input
+                    type="text"
+                    id="newExerciseName"
+                    placeholder="Enter exercise name"
+                >
+<button type="button" id="addExerciseButton"
+    class="primary-btn"
+    style="display:inline-flex !important;
+           width:fit-content !important;
+           min-width:0 !important;
+           padding:10px 20px !important;
+           font-size:12px !important;
+           margin-top:5px;">
+    + ADD EXERCISE
+</button>
+
+            </div>
+
+        </section>
+
+        <!-- RESTORE DEFAULTS -->
+        <section class="dashboard-section">
+
+            <button type="button" id="restoreExercisesButton"
+                class="secondary-btn">
+                RESTORE DEFAULT EXERCISES
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ELLITE MAKER © 2026 | YOUR FITNESS. YOUR JOURNEY.</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Routine | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container dashboard-container">
+
+    <header class="dashboard-header">
+        <h2>ELLITE <span>MAKER</span></h2>
+
+        <div class="account-menu">
+            <button type="button" id="accountMenuButton"
+                    class="account-menu-button">
+                <span>👤</span>
+            </button>
+
+            <div id="accountDropdown" class="account-dropdown"
+                 style="display:none;">
+                <button type="button" id="logoutButton">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <section class="dashboard-welcome">
+            <p class="orange-label">PLAN YOUR TRAINING</p>
+            <h1>WEEKLY MUSCLE SPLIT</h1>
+            <p>Choose which muscle groups you will train each day.</p>
+        </section>
+
+        <section class="dashboard-section" id="weeklyRoutineSection">
+
+            <div class="routine-header">
+                <div>
+                    <span class="orange-label">YOUR WEEKLY PLAN</span>
+                    <h3>MY TRAINING ROUTINE</h3>
+                </div>
+
+                <button type="button" id="editRoutineButton"
+                        class="edit-btn">
+                    EDIT ROUTINE
+                </button>
+            </div>
+
+            <p id="routineMessage" class="routine-message">
+                Loading your weekly routine...
+            </p>
+
+            <div id="weeklyRoutineGrid" class="weekly-routine-grid">
+            </div>
+
+            <button type="button" id="saveRoutineButton"
+                    class="primary-btn" style="display:none;">
+                SAVE WEEKLY ROUTINE
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ELLITE MAKER © 2026 | YOUR FITNESS. YOUR JOURNEY.</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

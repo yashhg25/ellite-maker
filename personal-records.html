@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Records | ELLITE MAKER</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>ELLITE <span>MAKER</span></h2>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>PERSONAL RECORDS</h1>
+
+        <p>
+            Track your strongest lifts and celebrate your progress.
+        </p>
+
+        <section class="workout-history-stats">
+
+            <div class="history-stat-card">
+                <h2 id="totalRecordsCount">0</h2>
+                <p>Total Personal Records</p>
+            </div>
+
+            <div class="history-stat-card">
+                <h2 id="strongestLift">0</h2>
+                <p>Heaviest Lift (kg)</p>
+            </div>
+
+        </section>
+
+        <h3 class="recent-workouts-heading">
+            YOUR PERSONAL RECORDS
+        </h3>
+
+        <section id="personalRecordsList">
+            <p>Loading your personal records...</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

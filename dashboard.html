@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+<div class="container dashboard-container">
+
+<header class="dashboard-header">
+
+    <h2>ELLITE <span>MAKER</span></h2>
+
+    <div class="header-actions">
+
+        <!-- Workout Calendar -->
+        <a href="calendar.html"
+           class="calendar-icon-button"
+           title="Workout Calendar"
+           aria-label="Workout Calendar">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="20"
+                 height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+
+            </svg>
+        </a>
+
+        <!-- Account Menu -->
+        <div class="account-menu">
+
+            <button type="button"
+                    id="accountMenuButton"
+                    class="account-menu-button">
+
+                <span>👤</span>
+
+            </button>
+
+            <div id="accountDropdown"
+                 class="account-dropdown"
+                 style="display:none;">
+
+                <button type="button" id="myProfileButton">
+                    👤 My Profile
+                </button>
+
+                <button type="button" id="logoutButton">
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+            <p class="orange-label">YOUR FITNESS JOURNEY</p>
+            <h1 id="welcomeMessage">Welcome!</h1>
+            <p>Build strength. Stay consistent. Become better.</p>
+        </section>
+<!-- DAILY NUTRITION SUMMARY -->
+<section class="dashboard-section" id="nutritionSummarySection">
+
+    <div class="section-heading">
+        <h2>DAILY NUTRITION</h2>
+        <p>Your food and nutrition intake for today</p>
+    </div>
+
+    <div class="stats-grid nutrition-summary-grid">
+
+        <div class="stat-card">
+    <span>CALORIES</span>
+    <h2 id="nutritionCalories">0 kcal</h2>
+    <p class="nutrition-target" id="caloriesTarget">Target: -- kcal</p>
+
+    <div class="nutrition-progress">
+        <div id="caloriesProgress"></div>
+    </div>
+</div>
+        <div class="stat-card">
+            <span>PROTEIN</span>
+            <h2 id="nutritionProtein">0 g</h2>
+            <p class="nutrition-target" id="proteinTarget">Target: -- g</p>
+            <div class="nutrition-progress">
+                <div id="proteinProgress"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>CARBS</span>
+            <h2 id="nutritionCarbs">0 g</h2>
+            <p class="nutrition-target" id="carbsTarget">Target: -- g</p>
+            <div class="nutrition-progress">
+                <div id="carbsProgress"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>FATS</span>
+            <h2 id="nutritionFats">0 g</h2>
+            <p class="nutrition-target" id="fatsTarget">Target: -- g</p>
+            <div class="nutrition-progress">
+                <div id="fatsProgress"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="nutrition-remaining">
+    <p>REMAINING TODAY</p>
+    <div class="remaining-grid">
+        <div>
+            <span>Calories</span>
+            <strong id="remainingCalories">-- kcal</strong>
+        </div>
+        <div>
+            <span>Protein</span>
+            <strong id="remainingProtein">-- g</strong>
+        </div>
+        <div>
+            <span>Carbs</span>
+            <strong id="remainingCarbs">-- g</strong>
+        </div>
+        <div>
+            <span>Fats</span>
+            <strong id="remainingFats">-- g</strong>
+        </div>
+    </div>
+</div>
+
+    <a href="diet.html" class="routine-manage-btn">
+        VIEW DIET RECORD <span>→</span>
+    </a>
+
+</section>
+<!-- END DAILY NUTRITION SUMMARY -->
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>FITNESS OVERVIEW</h2>
+                <p>Your current fitness details</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>BODY WEIGHT</span>
+                    <h2 id="summaryWeight">-- kg</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>HEIGHT</span>
+                    <h2 id="summaryHeight">-- cm</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>FITNESS GOAL</span>
+                    <h2 id="summaryGoal">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>WORKOUT STATUS</span>
+                    <h2>READY</h2>
+                </div>
+
+            </div>
+        </section>
+
+       
+<section class="dashboard-section" id="todayTrainingSection">
+
+    <div class="section-heading">
+        <h2>TODAY'S TRAINING</h2>
+        <p>Your planned muscle groups for today</p>
+    </div>
+
+    <div class="workout-intro-card">
+
+        <div class="workout-icon">🏋️</div>
+
+        <p class="orange-label" id="todayDayName">TODAY'S PLAN</p>
+
+        <h2 id="todayTrainingTitle">Loading your training...</h2>
+
+        <div id="todayMuscleGroups" class="routine-muscle-list">
+        </div>
+
+        <p id="todayTrainingMessage">
+            Your daily fitness journey starts here.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DAILY WORKOUT QUICK ACCESS -->
+<section class="dashboard-section">
+    <div class="workout-intro-card">
+        <div class="workout-icon">🏋️</div>
+        <p class="orange-label">TRACK YOUR TRAINING</p>
+        <h2>DAILY WORKOUT</h2>
+        <p>Record your exercises, sets, reps and weights.</p>
+        <a href="daily-workout.html" class="routine-manage-btn">
+            START DAILY WORKOUT <span>→</span>
+        </a>
+    </div>
+</section>
+
+<!-- WEEKLY ROUTINE QUICK ACCESS -->
+<section class="dashboard-section">
+    <div class="workout-intro-card">
+        <div class="workout-icon">📅</div>
+        <p class="orange-label">PLAN YOUR TRAINING</p>
+        <h2>WEEKLY ROUTINE</h2>
+        <p>Set and manage your weekly muscle training schedule.</p>
+        <a href="weekly-routine.html" class="routine-manage-btn">
+            MANAGE WEEKLY ROUTINE <span>→</span>
+        </a>
+    </div>
+</section>
+<!-- WORKOUT HISTORY QUICK ACCESS -->
+
+<!-- PERSONAL RECORDS QUICK ACCESS -->
+<section class="dashboard-section">
+
+    <div class="workout-intro-card">
+
+        <div class="workout-icon">🏆</div>
+
+        <p class="orange-label">YOUR BEST LIFTS</p>
+
+        <h2>PERSONAL RECORDS</h2>
+
+        <p>
+            Track your heaviest lifts, best weights and personal achievements.
+        </p>
+
+        <a href="personal-records.html" class="routine-manage-btn">
+            VIEW PERSONAL RECORDS <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="dashboard-section">
+    <div class="workout-intro-card">
+
+        <div class="workout-icon">📊</div>
+
+        <p class="orange-label">TRACK YOUR PROGRESS</p>
+
+        <h2>WORKOUT HISTORY</h2>
+
+        <p>View your completed workouts, exercises, sets and weights.</p>
+
+        <a href="workout-history.html" class="routine-manage-btn">
+            VIEW WORKOUT HISTORY <span>→</span>
+        </a>
+
+    </div>
+</section>
+<!-- EXERCISE LIBRARY QUICK ACCESS -->
+<section class="dashboard-section">
+    <div class="workout-intro-card">
+        <div class="workout-icon">💪</div>
+        <p class="orange-label">YOUR WORKOUT COLLECTION</p>
+        <h2>EXERCISE LIBRARY</h2>
+        <p>Explore, add, edit and manage your exercises.</p>
+        <a href="exercise-library.html" class="routine-manage-btn">
+            MANAGE EXERCISES <span>→</span>
+        </a>
+    </div>
+</section>
+
+<!-- END EXERCISE LIBRARY QUICK ACCESS -->
+
+<!-- DIET RECORD QUICK ACCESS -->
+<section class="dashboard-section">
+
+    <div class="workout-intro-card">
+
+        <div class="workout-icon">🥗</div>
+
+        <p class="orange-label">TRACK YOUR NUTRITION</p>
+
+        <h2>DIET RECORD</h2>
+
+        <p>
+            Track your daily food intake, calories, protein,
+            carbohydrates and fats.
+        </p>
+
+        <a href="diet.html" class="routine-manage-btn">
+            OPEN DIET RECORD <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+<!-- END DIET RECORD QUICK ACCESS -->
+
+<section class="dashboard-section" id="profileSection" style="display: none;">
+            <div class="section-heading">
+                <h2>MY PROFILE</h2>
+                <p>Your personal fitness information</p>
+            </div>
+                
+            <div class="profile-card">
+
+                <div class="profile-header">
+                    <div>
+                        <h3>PERSONAL DETAILS</h3>
+                        <p>Your registered information</p>
+                    </div>
+
+                    <button id="editProfileButton" class="edit-btn">
+                        EDIT PROFILE
+                    </button>
+                </div>
+
+                <div id="profileDetails" class="profile-grid">
+                    Loading profile...
+                </div>
+
+            </div>
+        </section>
+
+        <section id="editProfileSection" class="profile-card" style="display:none;">
+
+            <h3>EDIT PROFILE</h3>
+
+            <form id="editProfileForm">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editFullName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="editAge">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="editGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="editHeight" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="editWeight" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Fitness Goal</label>
+                    <select id="editFitnessGoal">
+                        <option value="">Select Goal</option>
+                        <option value="Muscle Gain">Muscle Gain</option>
+                        <option value="Weight Loss">Weight Loss</option>
+                        <option value="Fat Loss">Fat Loss</option>
+                        <option value="Strength">Strength</option>
+                        <option value="General Fitness">General Fitness</option>
+                    </select>
+                </div>
+                <div class="form-group">
+    <label>Activity Level</label>
+    <select id="editActivityLevel" required>
+        <option value="sedentary">Sedentary</option>
+        <option value="lightly_active">Lightly Active</option>
+        <option value="moderately_active">Moderately Active</option>
+        <option value="very_active">Very Active</option>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label>Gym Joining Date</label>
+                    <input type="date" id="editGymDate">
+                </div>
+<p id="editProfileMessage"></p>
+             <button type="submit" id="saveProfileButton" class="primary-btn">
+    SAVE CHANGES
+</button>
+                <button type="button" id="cancelEditButton" class="secondary-btn">
+                    CANCEL
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ELLITE MAKER © 2026 | YOUR FITNESS. YOUR JOURNEY.</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

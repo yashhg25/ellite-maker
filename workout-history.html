@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workout History | ELLITE MAKER</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>ELLITE <span>MAKER</span></h2>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>Workout History</h1>
+        <p>Track your training journey and past workouts.</p>
+
+        <!-- WORKOUT FILTERS -->
+        <section class="workout-history-filters">
+
+            <label for="historyDate">Select Date</label>
+
+            <input type="date" id="historyDate">
+
+            <label for="historyMuscleGroup">Muscle Group</label>
+
+            <select id="historyMuscleGroup">
+                <option value="">All Muscle Groups</option>
+                <option value="Legs">Legs</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Forearms">Forearms</option>
+                <option value="Chest">Chest</option>
+                <option value="Back">Back</option>
+                <option value="Abs">Abs</option>
+                <option value="Biceps">Biceps</option>
+                <option value="Triceps">Triceps</option>
+                <option value="Shoulder">Shoulder</option>
+            </select>
+
+            <button type="button" id="clearHistoryFilters">
+                CLEAR FILTERS
+            </button>
+
+        </section>
+
+        <!-- WORKOUT STATISTICS -->
+        <section class="workout-history-stats">
+
+            <div class="history-stat-card">
+                <h2 id="totalWorkoutCount">0</h2>
+                <p>Total workouts</p>
+            </div>
+
+            <div class="history-stat-card">
+                <h2 id="recentWorkoutCount">0</h2>
+                <p id="recentWorkoutLabel">
+                    Recent completed workout
+                </p>
+            </div>
+
+        </section>
+
+        <!-- RECENT WORKOUTS -->
+        <h3 class="recent-workouts-heading">
+            Recent workouts
+        </h3>
+
+        <section id="workoutHistoryList">
+            <p>Loading workout history...</p>
+        </section>
+
+        <!-- EXERCISE PROGRESS TRACKING -->
+        <section id="exerciseProgressSection">
+
+            <h2>EXERCISE PROGRESS</h2>
+
+            <div class="workout-history-filters">
+
+                <label for="progressExerciseSelect">
+                    Select Exercise
+                </label>
+
+                <select id="progressExerciseSelect">
+                    <option value="">
+                        Select an exercise
+                    </option>
+                </select>
+
+            </div>
+
+            <div id="exerciseProgressSummary"></div>
+
+            <div id="exerciseProgressChart"></div>
+
+            <div id="exerciseProgressHistory"></div>
+
+        </section>
+
+        <!-- EDIT WORKOUT SECTION -->
+        <section
+            id="editWorkoutSection"
+            class="profile-card"
+            hidden
+        >
+
+            <h2>EDIT WORKOUT</h2>
+
+            <div id="editWorkoutFormContainer"></div>
+
+            <p id="editWorkoutMessage"></p>
+
+        </section>
+
+    </main>
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

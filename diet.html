@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diet Record | ELLITE MAKER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --orange: #ff851b;
+            --orange-light: #ff9f43;
+            --bg: #090909;
+            --surface: rgba(20, 20, 20, 0.88);
+            --surface-light: rgba(35, 35, 35, 0.88);
+            --border: rgba(255,255,255,0.09);
+            --text: #ffffff;
+            --muted: #a5a5a5;
+            --danger: #ff5555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px 18px 50px;
+            font-family: 'Inter', Arial, sans-serif;
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.82),
+                    rgba(0,0,0,0.91)
+                ),
+                url("gym.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .diet-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .diet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 30px;
+            padding: 20px 24px;
+
+            background: rgba(15,15,15,0.88);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--orange);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        #dietDate {
+            width: auto;
+            min-width: 155px;
+            margin: 0;
+        }
+
+        /* COMMON SECTION */
+
+        .diet-section {
+            margin-bottom: 25px;
+            padding: 24px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.28);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading::before {
+            content: "";
+            width: 4px;
+            height: 24px;
+            border-radius: 5px;
+            background: var(--orange);
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        /* INPUTS */
+
+        label {
+            display: block;
+            color: #d5d5d5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            margin-bottom: 17px;
+
+            color: white;
+            background: rgba(10,10,10,0.85);
+
+            border: 1px solid #383838;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255,133,27,0.12);
+        }
+
+        input::placeholder {
+            color: #777;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        select option {
+            background: #171717;
+            color: white;
+        }
+
+        /* NUTRITION SUMMARY */
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .nutrition-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px 15px;
+            text-align: center;
+
+            background: linear-gradient(
+                145deg,
+                rgba(42,42,42,0.95),
+                rgba(20,20,20,0.95)
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .nutrition-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,133,27,0.5);
+        }
+
+        .nutrition-card h3 {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .nutrition-card p {
+            color: var(--orange);
+            font-size: 27px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .nutrition-card small {
+            display: block;
+            margin-top: 5px;
+            color: #858585;
+            font-size: 11px;
+        }
+
+        /* MEALS */
+
+        .meal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meal-item {
+            padding: 17px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        details.meal-item {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .meal-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            padding: 18px;
+            cursor: pointer;
+            list-style: none;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .meal-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .meal-item summary::after {
+            content: "+";
+            color: var(--orange);
+            font-size: 21px;
+            margin-left: auto;
+        }
+
+        .meal-item[open] summary::after {
+            content: "−";
+        }
+
+        .meal-count {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .meal-item > div {
+            padding: 0 16px 15px;
+        }
+
+        .meal-item > div > p {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 10px 2px;
+        }
+
+        /* FOOD ENTRY CARDS */
+
+        .food-card {
+            padding: 15px;
+            margin-bottom: 10px;
+
+            background: rgba(10,10,10,0.65);
+            border: 1px solid #373737;
+            border-radius: 10px;
+        }
+
+        .food-card h4 {
+            color: white;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .food-card p {
+            color: #bdbdbd;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .food-card button {
+            padding: 8px 13px;
+            margin-top: 10px;
+
+            color: white;
+            background: rgba(255,85,85,0.12);
+            border: 1px solid rgba(255,85,85,0.45);
+            border-radius: 7px;
+
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .food-card button:hover {
+            background: var(--danger);
+        }
+
+        /* ADD FOOD BUTTONS */
+
+        .add-food-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .add-food-btn {
+            padding: 13px 19px;
+
+            color: #111;
+            background: linear-gradient(
+                135deg,
+                var(--orange-light),
+                var(--orange)
+            );
+
+            border: none;
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .add-food-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(255,133,27,0.25);
+        }
+
+        .add-food-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .custom-food-btn {
+            color: var(--orange);
+            background: rgba(255,133,27,0.08);
+            border: 1px solid var(--orange);
+        }
+
+        .custom-food-btn:hover {
+            background: rgba(255,133,27,0.17);
+        }
+
+        /* FOOD FORMS */
+
+        .food-form,
+        .custom-food-form {
+            margin-top: 23px;
+            padding: 22px;
+
+            background: rgba(12,12,12,0.75);
+            border: 1px solid #373737;
+            border-radius: 13px;
+        }
+
+        .form-title {
+            font-size: 16px;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+
+        .form-subtitle {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: -10px 0 20px;
+        }
+
+        /* SEARCH RESULTS */
+
+        #foodSearchResults {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #foodSearchResults:empty {
+            display: none;
+        }
+
+        #foodSearchResults .meal-item {
+            padding: 13px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        #foodSearchResults .meal-item:hover {
+            border-color: var(--orange);
+        }
+
+        /* SELECTED FOOD */
+
+        #selectedFoodDetails {
+            margin-top: 18px;
+            padding: 18px;
+
+            background: rgba(35,35,35,0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        #selectedFoodName {
+            color: var(--orange);
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .nutrition-preview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+
+            padding: 15px;
+            margin: 5px 0 18px;
+
+            background: rgba(0,0,0,0.45);
+            border-radius: 9px;
+        }
+
+        .nutrition-preview div {
+            color: #c5c5c5;
+            font-size: 12px;
+        }
+
+        .nutrition-preview span {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        /* CUSTOM FORM */
+
+        .custom-food-form h4 {
+            color: var(--orange);
+            font-size: 14px;
+            margin: 20px 0 15px;
+        }
+
+        .optional-note {
+            padding: 12px;
+            margin-bottom: 20px;
+
+            color: #bdbdbd;
+            background: rgba(255,133,27,0.07);
+            border-left: 3px solid var(--orange);
+            border-radius: 5px;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            padding: 15px;
+            text-align: center;
+            color: #777;
+            font-size: 11px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 12px 10px 30px;
+                background-attachment: scroll;
+            }
+
+            .diet-header {
+                padding: 17px;
+                margin-bottom: 18px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            #dietDate {
+                width: 100%;
+                max-width: 190px;
+            }
+
+            .diet-section {
+                padding: 17px;
+                margin-bottom: 17px;
+                border-radius: 14px;
+            }
+
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .nutrition-card {
+                padding: 18px 10px;
+            }
+
+            .nutrition-card p {
+                font-size: 24px;
+            }
+
+            .section-heading h2 {
+                font-size: 17px;
+            }
+
+            .meal-item summary {
+                padding: 16px;
+            }
+
+            .food-form,
+            .custom-food-form {
+                padding: 15px;
+            }
+
+            .add-food-actions {
+                flex-direction: column;
+            }
+
+            .add-food-btn {
+                width: 100%;
+            }
+
+            .nutrition-preview {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .nutrition-card p {
+                font-size: 20px;
+            }
+
+            .nutrition-card h3 {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="diet-container">
+
+    <!-- HEADER -->
+    <header class="diet-header">
+
+        <h1 class="brand">
+            ELLITE <span>MAKER</span>
+        </h1>
+
+        <div class="header-right">
+            <div>
+                <div class="date-label">SELECT DATE</div>
+                <input
+                    type="date"
+                    id="dietDate"
+                >
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- DAILY NUTRITION -->
+    <section class="diet-section">
+
+        <div class="section-heading">
+            <h2>Daily Nutrition</h2>
+        </div>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-card">
+                <h3>CALORIES</h3>
+                <p id="totalCalories">0</p>
+                <small>kcal</small>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>PROTEIN</h3>
+                <p id="totalProtein">0 g</p>
+                <small>grams</small>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>CARBS</h3>
+                <p id="totalCarbs">0 g</p>
+                <small>grams</small>
+            </div>
+
+            <div class="nutrition-card">
+                <h3>FATS</h3>
+                <p id="totalFats">0 g</p>
+                <small>grams</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY MEALS -->
+    <section class="diet-section">
+
+        <div class="section-heading">
+            <h2>Daily Meals</h2>
+        </div>
+
+        <div class="meal-list">
+
+            <details class="meal-item">
+
+                <summary>
+                    <span>Breakfast</span>
+                    <span class="meal-count" id="breakfastCount">0 items</span>
+                </summary>
+
+                <div id="breakfastFoods">
+                    <p>Loading...</p>
+                </div>
+
+            </details>
+
+
+            <details class="meal-item">
+
+                <summary>
+                    <span>Lunch</span>
+                    <span class="meal-count" id="lunchCount">0 items</span>
+                </summary>
+
+                <div id="lunchFoods">
+                    <p>Loading...</p>
+                </div>
+
+            </details>
+
+
+            <details class="meal-item">
+
+                <summary>
+                    <span>Snacks</span>
+                    <span class="meal-count" id="snacksCount">0 items</span>
+                </summary>
+
+                <div id="snacksFoods">
+                    <p>Loading...</p>
+                </div>
+
+            </details>
+
+
+            <details class="meal-item">
+
+                <summary>
+                    <span>Dinner</span>
+                    <span class="meal-count" id="dinnerCount">0 items</span>
+                </summary>
+
+                <div id="dinnerFoods">
+                    <p>Loading...</p>
+                </div>
+
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD FOOD -->
+    <section class="diet-section">
+
+        <div class="section-heading">
+            <h2>Add Food</h2>
+        </div>
+
+        <div class="add-food-actions">
+
+            <button
+                class="add-food-btn"
+                type="button"
+                id="addFoodBtn"
+            >
+                + ADD FOOD
+            </button>
+
+            <button
+                class="add-food-btn custom-food-btn"
+                type="button"
+                id="customFoodBtn"
+            >
+                + CUSTOM FOOD
+            </button>
+
+        </div>
+
+
+        <!-- EXISTING FOOD SEARCH -->
+        <div
+            id="foodEntryForm"
+            class="food-form"
+            style="display:none;"
+        >
+
+            <h3 class="form-title">Search Food</h3>
+
+            <label for="foodSearch">Search Food Item</label>
+
+            <input
+                type="text"
+                id="foodSearch"
+                placeholder="Search paneer, rice, roti..."
+            >
+
+            <div id="foodSearchResults"></div>
+
+
+            <!-- SELECTED FOOD DETAILS -->
+            <div
+                id="selectedFoodDetails"
+                style="display:none;"
+            >
+
+                <h3 id="selectedFoodName"></h3>
+
+                <label for="mealType">Meal Type</label>
+
+                <select id="mealType">
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Dinner">Dinner</option>
+                </select>
+
+
+                <label for="foodUnit">Quantity Unit</label>
+
+<select id="foodUnit">
+    <option value="g">Grams (g)</option>
+    <option value="pcs">Pieces (pcs)</option>
+    <option value="ml">Millilitres (ml)</option>
+    <option value="tbsp">Tablespoons</option>
+    <option value="tsp">Teaspoons</option>
+    <option value="bowl">Bowls</option>
+</select>
+
+<label for="foodQuantity">Quantity</label>
+
+<input
+    type="number"
+    id="foodQuantity"
+    min="0.1"
+    step="any"
+    placeholder="Enter quantity"
+>
+
+<div id="unitWeightContainer" style="display:none;">
+
+    <label for="unitWeight">
+        Weight per unit (grams)
+    </label>
+
+    <input
+        type="number"
+        id="unitWeight"
+        min="0.1"
+        step="any"
+        placeholder="Example: 40 grams per roti"
+    >
+
+    <small style="color:#999;">
+        Enter the approximate weight of one selected unit.
+    </small>
+
+</div>
+
+
+                <div class="nutrition-preview">
+
+                    <div>
+                        Calories:
+                        <span id="previewCalories">0</span> kcal
+                    </div>
+
+                    <div>
+                        Protein:
+                        <span id="previewProtein">0</span> g
+                    </div>
+
+                    <div>
+                        Carbs:
+                        <span id="previewCarbs">0</span> g
+                    </div>
+
+                    <div>
+                        Fats:
+                        <span id="previewFats">0</span> g
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="saveFoodBtn"
+                    class="add-food-btn"
+                >
+                    SAVE FOOD
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOM FOOD FORM -->
+        <div
+            id="customFoodForm"
+            class="custom-food-form"
+            style="display:none;"
+        >
+
+            <h3 class="form-title">Enter Custom Food Details</h3>
+
+            <p class="optional-note">
+                Enter the nutrition values you know.
+                You can leave any nutrition field empty.
+                Empty values will be saved as 0.
+            </p>
+
+
+            <label for="customFoodName">Food Name *</label>
+
+            <input
+                type="text"
+                id="customFoodName"
+                placeholder="e.g. Homemade Poha"
+            >
+
+
+            <label for="customMealType">Meal Type *</label>
+
+            <select id="customMealType">
+
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Dinner">Dinner</option>
+
+            </select>
+
+
+            <label for="customFoodUnit">Quantity Unit *</label>
+
+<select id="customFoodUnit">
+    <option value="g">Grams (g)</option>
+    <option value="pcs">Pieces (pcs)</option>
+    <option value="ml">Millilitres (ml)</option>
+    <option value="tbsp">Tablespoons</option>
+    <option value="tsp">Teaspoons</option>
+    <option value="bowl">Bowls</option>
+</select>
+
+<label for="customQuantity">Quantity *</label>
+
+<input
+    type="number"
+    id="customQuantity"
+    min="0.1"
+    step="any"
+    placeholder="e.g. 2"
+>
+
+
+            <h4>Nutrition Details (Optional)</h4>
+
+
+            <label for="customCalories">Calories (kcal)</label>
+
+            <input
+                type="number"
+                id="customCalories"
+                min="0"
+                step="any"
+                placeholder="Leave blank if unknown"
+            >
+
+
+            <label for="customProtein">Protein (g)</label>
+
+            <input
+                type="number"
+                id="customProtein"
+                min="0"
+                step="any"
+                placeholder="Leave blank if unknown"
+            >
+
+
+            <label for="customCarbs">Carbs (g)</label>
+
+            <input
+                type="number"
+                id="customCarbs"
+                min="0"
+                step="any"
+                placeholder="Leave blank if unknown"
+            >
+
+
+            <label for="customFats">Fats (g)</label>
+
+            <input
+                type="number"
+                id="customFats"
+                min="0"
+                step="any"
+                placeholder="Leave blank if unknown"
+            >
+
+
+            <button
+                type="button"
+                id="saveCustomFoodBtn"
+                class="add-food-btn"
+            >
+                SAVE CUSTOM FOOD
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <footer class="page-footer">
+        ELLITE MAKER | YOUR FITNESS JOURNEY, TRACKED.
+    </footer>
+
+</div>
+
+
+<!-- FORM TOGGLE -->
+<script>
+
+    const addFoodBtn = document.getElementById("addFoodBtn");
+
+    const customFoodBtn = document.getElementById("customFoodBtn");
+
+    const foodEntryForm = document.getElementById("foodEntryForm");
+
+    const customFoodForm = document.getElementById("customFoodForm");
+
+
+    addFoodBtn.addEventListener("click", () => {
+
+        const isVisible =
+            foodEntryForm.style.display === "block";
+
+        foodEntryForm.style.display =
+            isVisible ? "none" : "block";
+
+        customFoodForm.style.display = "none";
+
+    });
+
+
+    customFoodBtn.addEventListener("click", () => {
+
+        const isVisible =
+            customFoodForm.style.display === "block";
+
+        customFoodForm.style.display =
+            isVisible ? "none" : "block";
+
+        foodEntryForm.style.display = "none";
+
+    });
+
+</script>
+
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- DIET JAVASCRIPT -->
+<script src="diet.js"></script>
+
+</body>
+</html>

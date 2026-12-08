@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ELLITE MAKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container register-container">
+
+    <header>
+        <h1>ELLITE <span>MAKER</span></h1>
+        <p>YOUR FITNESS. YOUR JOURNEY.</p>
+    </header>
+
+    <main class="register-main">
+
+        <div class="register-heading">
+            <h2>CREATE YOUR <span>ACCOUNT</span></h2>
+            <p>Start building a stronger version of yourself.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Create a password"
+                    minlength="8" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age"
+                        placeholder="Age" min="13" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender (Optional)</label>
+                    <select id="gender">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="height"
+                        placeholder="e.g. 175" min="50" max="250" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight"
+                        placeholder="e.g. 75" min="20" max="500"
+                        step="0.1" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Fitness Goal</label>
+                <select id="fitnessGoal" required>
+                    <option value="">Choose your goal</option>
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Fat Loss">Fat Loss</option>
+                    <option value="Strength Building">Strength Building</option>
+                    <option value="General Fitness">General Fitness</option>
+                    <option value="Improve Stamina">Improve Stamina</option>
+                </select>
+            </div>
+
+            <!-- ACTIVITY LEVEL -->
+            <div class="form-group">
+                <label>Activity Level</label>
+                <select id="activityLevel" required>
+                    <option value="sedentary">Sedentary</option>
+                    <option value="lightly_active">Lightly Active</option>
+                    <option value="moderately_active">Moderately Active</option>
+                    <option value="very_active" selected>Very Active</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Gym Joining Date</label>
+                <input type="date" id="gymDate" required>
+            </div>
+
+            <button type="submit" id="registerButton">
+                CREATE ACCOUNT
+            </button>
+
+            <p id="registerMessage" role="status"></p>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+    </main>
+
+    <footer>
+        <p>TRACK • TRAIN • TRANSFORM</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
